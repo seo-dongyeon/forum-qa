@@ -3,13 +3,14 @@
 {% block content %}
 <section aria-labelledby="h-list">
   <div class="band">
-    <svg class="sunart" viewBox="0 0 300 300" aria-hidden="true">
-      <defs><clipPath id="sc"><circle cx="150" cy="150" r="130"/></clipPath>
-      <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3A0"/><stop offset="1" stop-color="#F6B24A"/></linearGradient></defs>
-      <g clip-path="url(#sc)"><rect width="300" height="300" fill="url(#sg)"/>
-      <g fill="#E9702C"><rect y="168" width="300" height="8"/><rect y="190" width="300" height="11"/><rect y="215" width="300" height="14"/><rect y="243" width="300" height="18"/><rect y="275" width="300" height="25"/></g></g>
-    </svg>
     <div class="wrap">
+      {# 해는 배너 전체가 아니라 본문 폭(.wrap) 기준으로 오른쪽 끝에 붙인다 #}
+      <svg class="sunart" viewBox="0 0 300 300" aria-hidden="true">
+        <defs><clipPath id="sc"><circle cx="150" cy="150" r="130"/></clipPath>
+        <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3A0"/><stop offset="1" stop-color="#F6B24A"/></linearGradient></defs>
+        <g clip-path="url(#sc)"><rect width="300" height="300" fill="url(#sg)"/>
+        <g fill="#E9702C"><rect y="168" width="300" height="8"/><rect y="190" width="300" height="11"/><rect y="215" width="300" height="14"/><rect y="243" width="300" height="18"/><rect y="275" width="300" height="25"/></g></g>
+      </svg>
       <span class="pillnote">전체 {{ stats.total }}건 · 답변대기 {{ stats.open }}건</span>
       <h1 id="h-list">질문 게시판</h1>
       <p>malloc, PintOS, 웹 프록시 같은 과제 질문과 답변을 모아둔 곳</p>
