@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% set active = 'list' %}
+{% block content %}
+<section aria-labelledby="h-list">
+  <div class="band">
+    <svg class="sunart" viewBox="0 0 300 300" aria-hidden="true">
+      <defs><clipPath id="sc"><circle cx="150" cy="150" r="130"/></clipPath>
+      <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3A0"/><stop offset="1" stop-color="#F6B24A"/></linearGradient></defs>
+      <g clip-path="url(#sc)"><rect width="300" height="300" fill="url(#sg)"/>
+      <g fill="#E9702C"><rect y="168" width="300" height="8"/><rect y="190" width="300" height="11"/><rect y="215" width="300" height="14"/><rect y="243" width="300" height="18"/><rect y="275" width="300" height="25"/></g></g>
+    </svg>
+    <div class="wrap">
+      <span class="pillnote">전체 {{ stats.total }}건 · 답변대기 {{ stats.open }}건</span>
+      <h1 id="h-list">질문 게시판</h1>
+      <p>malloc, PintOS, 웹 프록시 같은 과제 질문과 답변을 모아둔 곳</p>
+      <form role="search" action="{{ url_for('post_list') }}" method="get">
+        <label class="sr" for="q">제목·본문 검색</label>
+        <input type="search" id="q" name="q" value="{{ q }}" placeholder="궁금한 개념이나 과제 이름으로 찾아봐 (예: malloc)">
+        {% if tag %}<input type="hidden" name="tag" value="{{ tag }}">{% endif %}
+        <button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      </form>
+    </div>
+  </div>
+
+  <div class="wrap page">
+    <div class="layout">
+      <div>
+        <div class="listbar">
+          <div class="filters">
+            <a class="chip" href="{{ url_for('post_list', q=q or None, status=status) }}" aria-pressed="{{ 'false' if tag else 'true' }}">전체</a>
+            {% for t in stats.top_tags[:6] %}
+            <a class="chip" href="{{ url_for('post_list', tag=t, q=q or None, status=status) }}" aria-pressed="{{ 'true' if tag == t else 'false' }}">{{ t }}</a>
+            {% endfor %}
+          </div>
+          <div class="sorts">
+            <a href="{{ url_for('post_list', tag=tag, q=q or None) }}" aria-current="{{ 'false' if status else 'true' }}">최신순</a>
+            <span class="dot">·</span>
+            <a href="{{ url_for('post_list', tag=tag, q=q or None, status='open') }}" aria-current="{{ 'true' if status else 'false' }}">답변대기만</a>
+          </div>
+        </div>
+
+        {% if q or tag %}
+        <p class="meta" style="margin:0 0 12px">
+          {% if tag %}#{{ tag }} {% endif %}{% if q %}‘{{ q }}’ 검색 {% endif %}결과 {{ total }}건
+          · <a href="{{ url_for('post_list') }}">조건 지우기</a>
+        </p>
+        {% endif %}
+
+        <ol class="rows">
+          {% for p in posts %}
+          <li class="row"><a href="{{ url_for('post_detail', post_id=p.id) }}">
+            {% include "_badge.html" %}
+            <span class="t">{{ p.title }}</span>
+            <span class="sub">
+              <span class="no">{{ p.id | no }}</span><span class="dot">·</span>
+              {% if p.tags %}<span class="tags">{% for t in p.tags %}<span>#{{ t }}</span>{% endfor %}</span><span class="dot">·</span>{% endif %}
+              {{ p.author }}<span class="dot">·</span>{{ p.created_at | date }}<span class="dot">·</span>답변 {{ p.comment_count }}
+            </span>
+          </a></li>
+          {% else %}
+          <li class="empty">조건에 맞는 글이 없어. <a href="{{ url_for('post_write') }}">첫 질문을 남겨볼래?</a></li>
+          {% endfor %}
+        </ol>
+
+        {% if pages > 1 %}
+        <nav class="pager" aria-label="페이지">
+          {% for n in range(1, pages + 1) %}
+            {% if n == page %}<b aria-current="page">{{ n }}</b>
+            {% else %}<a href="{{ url_for('post_list', tag=tag, q=q or None, status=status, page=n) }}">{{ n }}</a>{% endif %}
+          {% endfor %}
+        </nav>
+        {% endif %}
+      </div>
+      {% include "_sidebar.html" %}
+    </div>
+  </div>
+</section>
+{% endblock %}

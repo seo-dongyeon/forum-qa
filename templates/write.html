@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% set active = 'write' %}
+{% block title %}질문 남기기{% endblock %}
+{% block content %}
+<main class="wrap page">
+  <h1 class="page-h" id="h-write">질문 남기기</h1>
+  <p class="page-sub">제목에 과제 이름과 증상을 같이 적으면 답변이 빨리 달려</p>
+  <div class="split">
+    <form class="card form" id="wform">
+      <div><label for="w-author">닉네임</label><input type="text" id="w-author" name="author" maxlength="{{ limits.author }}" required placeholder="로그인 없이 닉네임만 적어줘"></div>
+      <div><label for="w-title">제목</label><input type="text" id="w-title" name="title" maxlength="{{ limits.title }}" required placeholder="예: PintOS alarm-priority만 FAIL이 나요"></div>
+      <div><label for="w-body">본문</label><textarea id="w-body" name="body" rows="11" maxlength="{{ limits.body }}" required placeholder="무엇을 시도했고, 어떤 결과가 나왔는지 적어줘"></textarea></div>
+      <div><label for="w-tags">태그 (쉼표로 구분)</label><input type="text" id="w-tags" name="tags" placeholder="pintos, thread"><p class="hint">태그는 {{ max_tags }}개까지.</p></div>
+      <div class="act">
+        {# Day 5 통합 시연: 유사글 검색 → 중복 판단 → 제목·태그 제안 #}
+        <button class="btn main" type="button" disabled title="다음 단계에서 연결돼">AI로 점검</button>
+        <p class="formmsg" id="w-msg" role="alert"></p>
+        <button class="btn ghost" type="submit" id="w-submit">등록</button>
+      </div>
+    </form>
+
+    <aside class="console" aria-label="AI 점검 콘솔 (준비 중)">
+      <div class="c-h">AGENT · MCP CONSOLE <em>준비 중</em></div>
+      <p class="idle">올리기 전에 <b>AI로 점검</b>을 누르면 비슷한 글을 찾고, 중복인지 판단하고, 더 나은 제목과 태그를 제안해 줄 거야.<br><br>지금은 게시판 기본 기능만 열려 있어서 바로 <b>등록</b>하면 돼.</p>
+    </aside>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='write.js') }}"></script>{% endblock %}

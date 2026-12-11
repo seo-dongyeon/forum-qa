@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}질문 게시판{% endblock %} · Sundown Q&amp;A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='board.css') }}">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="{{ url_for('post_list') }}"><b>Sundown Q&amp;A</b><small>크래프톤 정글 스터디 Q&amp;A</small></a>
+    <nav class="tabs" aria-label="메뉴">
+      <a href="{{ url_for('post_list') }}" aria-current="{{ 'page' if active == 'list' else 'false' }}">질문게시판</a>
+      <a href="{{ url_for('post_write') }}" aria-current="{{ 'page' if active == 'write' else 'false' }}">글쓰기</a>
+      {# AI 도우미(RAG)는 Day 3에서 연결 #}
+      <span class="soon" title="다음 단계에서 열려">AI 도우미<small>준비 중</small></span>
+    </nav>
+    <form class="hsearch" role="search" action="{{ url_for('post_list') }}" method="get">
+      <label class="sr" for="hq">게시판 검색</label>
+      <input type="search" id="hq" name="q" placeholder="게시판 내 질문 검색…" value="{{ q or '' }}">
+    </form>
+    <a class="btn main" href="{{ url_for('post_write') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>질문하기</a>
+  </div>
+</header>
+{% block content %}{% endblock %}
+<script src="{{ url_for('static', filename='api.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

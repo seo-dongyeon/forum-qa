@@ -1,0 +1,4 @@
+{%- if '공지' in p.tags -%}<span class="badge notice">공지</span>
+{%- elif p.comment_count -%}<span class="badge done">답변완료</span>
+{%- else -%}<span class="badge wait">답변대기</span>
+{%- endif -%}
