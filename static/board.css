@@ -80,7 +80,8 @@ textarea{resize:vertical;line-height:1.6}
 .band form{max-width:560px;position:relative}
 .band input{min-height:52px;padding-right:52px;border:0;box-shadow:0 3px 0 rgba(90,25,10,.35)}
 .band form button{position:absolute;right:6px;top:6px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;cursor:pointer;color:var(--mute)}
-.sunart{position:absolute;right:max(20px,6vw);bottom:-70px;width:300px;height:300px;pointer-events:none}
+/* 해: .wrap(최대 1200px, 가운데 정렬) 안에서 오른쪽 여백만큼 안쪽에 둔다. 화면이 넓어져도 본문 오른쪽 끝(사이드바 줄)에 맞춰지고, 좁아지면 크기를 줄여 검색창과 겹치지 않게 */
+.sunart{position:absolute;right:max(20px,3vw);bottom:-70px;width:clamp(200px,24vw,300px);height:auto;aspect-ratio:1;pointer-events:none}
 .pillnote{justify-self:start;padding:4px 14px;border-radius:var(--pill);background:#FFF3DC;color:var(--navy);font-size:12px;font-weight:800;letter-spacing:.04em}
 
 /* ===== list ===== */
@@ -195,7 +196,7 @@ textarea{resize:vertical;line-height:1.6}
 }
 @media (max-width:600px){
   .page{padding-block:24px 56px}
-  .sunart{width:200px;height:200px;right:-50px;bottom:-60px;opacity:.6}
+  .sunart{width:200px;right:-50px;bottom:-60px;opacity:.6}
   .row a{grid-template-columns:minmax(0,1fr);padding:14px 16px}
   .row .badge{grid-row:auto;justify-self:start}
   .post{padding:20px}
