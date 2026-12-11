@@ -1,0 +1,28 @@
+<aside class="side">
+  {# 라디오: 시안 모양만. 채널별 실제 데이터(답변대기·새 답변·AI 브리핑) 연결은 다음 단계 #}
+  <div class="radio off" role="group" aria-label="게시판 라디오 (준비 중)">
+    <div class="face">
+      <div class="presetk"><button type="button" disabled>1</button><button type="button" disabled>2</button><button type="button" disabled>3</button></div>
+      <div class="lcd"><div class="f"><small>FM</small><b>88.1</b></div><span class="nm">게시판 라디오 · 준비 중</span></div>
+      <span class="knob" aria-hidden="true"></span>
+    </div>
+    <div class="deck">
+      <div class="onair"><i>OFF AIR</i><span>0 / 0</span></div>
+      <p class="now">답변대기·새 답변·AI 브리핑 채널이 곧 송출될 예정이야.</p>
+    </div>
+  </div>
+
+  {% if stats.hot %}
+  <div class="card w"><h2>답변 많은 질문</h2>
+    <ol class="hot">
+      {% for h in stats.hot %}<li><a href="{{ url_for('post_detail', post_id=h.id) }}">{{ h.title }}</a></li>{% endfor %}
+    </ol>
+  </div>
+  {% endif %}
+
+  <div class="card w"><h2>많이 쓰인 태그</h2>
+    <div class="tagcloud">
+      {% for t in stats.top_tags %}<a href="{{ url_for('post_list', tag=t) }}">#{{ t }}</a>{% endfor %}
+    </div>
+  </div>
+</aside>

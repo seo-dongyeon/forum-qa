@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}찾을 수 없음{% endblock %}
+{% block content %}
+<main class="wrap page">
+  <div class="card notfound">
+    <h1 class="page-h">글을 찾을 수 없어</h1>
+    <p class="page-sub">삭제됐거나 주소가 잘못된 것 같아.</p>
+    <p style="margin-top:20px"><a class="btn main" href="{{ url_for('post_list') }}">질문게시판으로</a></p>
+  </div>
+</main>
+{% endblock %}

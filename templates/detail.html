@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% set active = 'list' %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<main class="wrap page">
+  <div class="layout">
+    <div>
+      <a class="crumb" href="{{ url_for('post_list') }}">← 질문게시판</a>
+      {% set p = post %}
+      <article class="card post">
+        <div class="head"><span id="p-badge">{% include "_badge.html" %}</span><span class="no">NO. {{ '%03d' % post.id }}</span></div>
+        <h1 id="p-title">{{ post.title }}</h1>
+        <div class="meta">{{ post.author }}<span class="dot">·</span>{{ post.created_at | date(true) }}</div>
+        <div class="body">{{ post.body }}</div>
+        <div class="tags">
+          {% for t in post.tags %}<a class="tag" href="{{ url_for('post_list', tag=t) }}">#{{ t }}</a>{% endfor %}
+        </div>
+      </article>
+
+      {# AI 요약(summarize_thread)은 Day 4~5에서 연결 #}
+      <div class="sum-bar">
+        <button class="btn main" type="button" disabled title="다음 단계에서 연결돼">AI 요약</button>
+        <span class="meta">본문과 답변을 세 줄로 정리하는 기능은 준비 중이야</span>
+      </div>
+
+      <section class="comments" aria-labelledby="c-h">
+        <h2 id="c-h">답변 <span id="c-count">{{ post.comments | length }}</span></h2>
+        <div id="c-list">
+          {% for c in post.comments %}
+          <div class="card cmt"><b>{{ c.author }}</b> <span class="meta">{{ c.created_at | date(true) }}</span><p>{{ c.body }}</p></div>
+          {% else %}
+          <p class="meta" id="c-empty">아직 답변이 없어. 알고 있다면 첫 답변을 남겨줘.</p>
+          {% endfor %}
+        </div>
+
+        <form class="card cform" id="cform" data-post-id="{{ post.id }}">
+          <div><label for="c-author">닉네임</label><input type="text" id="c-author" name="author" placeholder="닉네임" required maxlength="{{ limits.author }}"></div>
+          <div class="full"><label for="c-body">답변</label><textarea id="c-body" name="body" rows="3" placeholder="알고 있는 걸 남겨줘. 코드나 링크도 좋아" required maxlength="{{ limits.comment }}"></textarea></div>
+          <div class="act" style="justify-content:space-between;align-items:center;gap:12px">
+            <p class="formmsg" id="c-msg" role="alert"></p>
+            <button class="btn main" type="submit">답변 등록</button>
+          </div>
+        </form>
+      </section>
+    </div>
+    {% include "_sidebar.html" %}
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='detail.js') }}"></script>{% endblock %}
