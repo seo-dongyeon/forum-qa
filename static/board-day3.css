@@ -1,0 +1,28 @@
+
+/* ===== Day 3 추가: AI 도우미(시안의 채팅 카드) ===== */
+.chat{display:flex;flex-direction:column;overflow:hidden}
+.chat-h{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--navy);color:var(--gold2);font:600 12px var(--f-mono);letter-spacing:.08em;border-bottom:3px solid var(--gold)}
+.chat-h em{font-style:normal;color:#A9A2B8;font-weight:400}
+.msgs{padding:22px;display:grid;gap:16px;align-content:start;min-height:420px}
+.msg{max-width:86%;padding:14px 18px;border-radius:14px;animation:in var(--t) ease-out}
+.msg.me{justify-self:end;background:var(--navy);color:#F3E7CF;border-bottom-right-radius:4px}
+.msg.ai{justify-self:start;background:#fff;border:var(--bw) solid var(--line);border-bottom-left-radius:4px}
+.msg .who{font:600 11px var(--f-mono);letter-spacing:.08em;margin-bottom:6px;opacity:.75}
+.msg.ai .who{color:var(--crimson);opacity:1}
+.msg p{margin:0;white-space:pre-line}
+.cite{display:inline-block;margin:0 2px;padding:0 8px;border-radius:var(--pill);background:#FBE3DF;color:var(--crimson-d);font-size:12px;font-weight:700;line-height:1.8;text-decoration:none;white-space:nowrap;transition:background var(--t)}
+.cite:hover{background:#f6cdc6}
+.msg.nosig{background:var(--soft);border-style:dashed}
+.msg.nosig .who{color:var(--mute)}
+.typing{color:var(--mute);font:13px var(--f-mono);animation:blink 1.2s infinite}
+.composer{display:flex;gap:10px;padding:14px;border-top:var(--bw) solid var(--line);background:var(--soft)}
+.composer input{flex:1}
+.presets{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 14px;background:var(--soft)}
+.presets .chip{min-height:34px;font-size:13px;font-weight:500}
+.refs{list-style:none;margin:0;padding:0}
+.refs li{padding:10px 0;border-bottom:1px dashed var(--line)}
+.refs li:last-child{border-bottom:0}
+.refs a{text-decoration:none;font-weight:600;font-size:14px}
+.refs a:hover{text-decoration:underline}
+.refs .sc{font:12px var(--f-mono);color:var(--mute)}
+@media (max-width:600px){.msg{max-width:100%}}

@@ -1,4 +1,4 @@
-"""게시판 Flask 앱 (Day 1: 목록·상세·작성·댓글).
+"""게시판 Flask 앱 (Day 1: 목록·상세·작성·댓글, Day 3: AI 도우미 RAG).
 
 구조
 - 화면 라우트(/, /posts/<id>, /write): Jinja 템플릿으로 HTML을 서버에서 그린다.
@@ -14,12 +14,14 @@ from pathlib import Path
 from flask import Flask, abort, jsonify, render_template, request
 
 import db
+import rag
 import seed
+from llm import LLMError
 
 BASE_DIR = Path(__file__).resolve().parent
 
 # 입력 제한(화면 maxlength와 같은 값)
-LIMITS = {"title": 100, "body": 5000, "author": 20, "comment": 2000}
+LIMITS = {"title": 100, "body": 5000, "author": 20, "comment": 2000, "question": 500}
 MAX_TAGS = 3
 MAX_TAG_LEN = 20
 PER_PAGE = 10
@@ -137,6 +139,10 @@ def register_pages(app):
     def post_write():
         return render_template("write.html", limits=LIMITS, max_tags=MAX_TAGS)
 
+    @app.get("/assistant")
+    def assistant():
+        return render_template("assistant.html", limits=LIMITS, k=rag.DEFAULT_K, min_score=rag.MIN_SCORE)
+
     @app.errorhandler(404)
     def not_found(_e):
         if request.path.startswith("/api/"):
@@ -188,6 +194,31 @@ def register_api(app):
         except ValidationError as e:
             return error(str(e))
         return jsonify(db.create_comment(post_id, author, body)), 201
+
+    @app.post("/api/rag/ask")
+    def api_rag_ask():
+        """요청: {"question": "...", "k": 4(선택)}  →  응답: rag.ask()의 딕셔너리 그대로."""
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict):
+            return error("JSON 본문이 필요해.")
+        try:
+            question = clean_text(data, "question", LIMITS["question"], "질문")
+        except ValidationError as e:
+            return error(str(e))
+        k = data.get("k", rag.DEFAULT_K)
+        # bool은 int의 하위 타입이라(True == 1) 따로 막는다.
+        if not isinstance(k, int) or isinstance(k, bool) or not 1 <= k <= rag.MAX_K:
+            return error(f"k는 1~{rag.MAX_K} 사이 정수여야 해.")
+
+        try:
+            return jsonify(rag.ask(db.get_db(), question, k))
+        except NotImplementedError as e:
+            # TODO(Yeon) 함수가 아직 비어 있을 때. 501 = 서버에 기능이 아직 없음.
+            return error(f"아직 구현 전인 부분이 있어: {e}", 501)
+        except LLMError as e:
+            # 한도 초과는 429 그대로, 나머지(키 없음·타임아웃·API 오류)는 "외부 서비스 문제"라 503.
+            status = 429 if e.kind == "rate_limit" else 503
+            return error(e.message, status)
 
 
 if __name__ == "__main__":

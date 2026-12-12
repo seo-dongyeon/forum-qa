@@ -16,8 +16,7 @@
     <nav class="tabs" aria-label="메뉴">
       <a href="{{ url_for('post_list') }}" aria-current="{{ 'page' if active == 'list' else 'false' }}">질문게시판</a>
       <a href="{{ url_for('post_write') }}" aria-current="{{ 'page' if active == 'write' else 'false' }}">글쓰기</a>
-      {# AI 도우미(RAG)는 Day 3에서 연결 #}
-      <span class="soon" title="다음 단계에서 열려">AI 도우미<small>준비 중</small></span>
+      <a href="{{ url_for('assistant') }}" aria-current="{{ 'page' if active == 'assistant' else 'false' }}">AI 도우미</a>
     </nav>
     <form class="hsearch" role="search" action="{{ url_for('post_list') }}" method="get">
       <label class="sr" for="hq">게시판 검색</label>
