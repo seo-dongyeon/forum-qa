@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% set active = 'assistant' %}
+{% block title %}AI 도우미{% endblock %}
+{% block content %}
+<main class="wrap page">
+  <h1 class="page-h">AI 도우미에게 물어보기</h1>
+  <p class="page-sub">게시판 글을 근거로 답하고 출처를 같이 보여줘. 근거가 없으면 없다고 답해</p>
+  <div class="layout" style="margin-top:24px">
+    <div class="card chat">
+      <div class="chat-h">AI 도우미 <em>RAG · top-k {{ k }} · 기준 {{ '%.2f' % min_score }}</em></div>
+      <div class="msgs" id="msgs" aria-live="polite">
+        <p class="meta" id="a-empty">게시판에 올라온 질문과 답변에서 관련 내용을 찾아 답해. 아래 예시를 눌러 봐도 돼.</p>
+      </div>
+      <form class="composer" id="aform">
+        <label class="sr" for="a-in">질문</label>
+        <input type="text" id="a-in" name="question" maxlength="{{ limits.question }}" autocomplete="off" required
+               placeholder="예: fork 하면 printf가 왜 두 번 찍혀?">
+        <button class="btn main" type="submit" id="a-send">보내기</button>
+      </form>
+      <div class="presets" id="presets">
+        <button type="button" class="chip">fork 하면 printf가 왜 두 번 찍혀?</button>
+        <button type="button" class="chip">pintos alarm-priority 왜 실패해?</button>
+        <button type="button" class="chip">정글 수료식 날짜 언제야?</button>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="card w"><h2>참고한 게시글</h2><div id="refs"><p class="meta" style="margin:0">질문하면 여기에 근거로 쓴 글이 나와.</p></div></div>
+    </aside>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='assistant.js') }}"></script>{% endblock %}
